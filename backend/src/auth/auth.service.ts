@@ -15,6 +15,7 @@ import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
 import type { SignOptions } from 'jsonwebtoken';
 
 import { User, UserDocument } from '../users/user.schema';
+import { toPublicUser } from '../common/users/public-user';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
 import { ChangePasswordDto } from './dto/change-password.dto';
@@ -91,7 +92,7 @@ export class AuthService {
 
     return {
       message: 'Account created successfully',
-      user: this.toPublicUser(user),
+      user: toPublicUser(user),
     };
   }
 
@@ -148,7 +149,7 @@ export class AuthService {
 
     return {
       ...tokens,
-      user: this.toPublicUser(user),
+      user: toPublicUser(user),
     };
   }
 
@@ -211,7 +212,7 @@ export class AuthService {
 
     return {
       ...tokens,
-      user: this.toPublicUser(user),
+      user: toPublicUser(user),
     };
   }
 
@@ -376,17 +377,5 @@ export class AuthService {
     });
 
     return { accessToken, refreshToken };
-  }
-
-  private toPublicUser(user: UserDocument) {
-    return {
-      id: user._id.toString(),
-      name: user.name,
-      email: user.email,
-      role: user.role,
-      phone: user.phone,
-      preferredCurrency: user.preferredCurrency,
-      mustChangePassword: user.mustChangePassword,
-    };
   }
 }

@@ -140,6 +140,18 @@ describe('AuthService', () => {
       expect(result.user).not.toHaveProperty('password');
     });
 
+    it('login and register return the same public user shape, with the moderator link (ACC-19)', async () => {
+      const hotelId = new Types.ObjectId().toString();
+      seed({ role: 'moderator', airlineId: null, hotelId });
+      const { user } = await login();
+      expect(user).toMatchObject({ role: 'moderator', airlineId: null, hotelId });
+      expect(user).not.toHaveProperty('refreshTokenHash');
+      expect(user).not.toHaveProperty('lockUntil');
+
+      const registered = await service.register({ name: 'New', email: 'new@example.com', password: PASSWORD, acceptTerms: true } as never);
+      expect(registered.user).toMatchObject({ role: 'user', airlineId: null, hotelId: null });
+    });
+
     it('uses one generic message for unknown email, wrong password and deactivated accounts', async () => {
       seed();
       seed({ email: 'gone@example.com', isActive: false, deactivatedAt: new Date() });

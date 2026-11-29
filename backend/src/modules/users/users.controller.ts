@@ -19,6 +19,7 @@ import { ConfigService } from '@nestjs/config';
 import type { Request, Response } from 'express';
 
 import { UpdateProfileDto } from '../../users/dto/update-profile.dto';
+import { CurrentUserView, UserMessageView } from '../../users/dto/public-user.view';
 import { DeactivateAccountDto } from '../../auth/dto/deactivate-account.dto';
 import { clearAuthCookies } from '../../common/auth/auth-cookies';
 import { UsersService } from './users.service';
@@ -40,7 +41,7 @@ export class UsersController {
 
   @Get('me')
   @ApiOperation({ summary: 'Retrieve the authenticated user profile' })
-  @ApiResponse({ status: 200, description: 'Profile returned without password or token fields.' })
+  @ApiResponse({ status: 200, description: 'Profile returned without password or token fields.', type: CurrentUserView })
   @ApiResponse({ status: 401, description: 'Authentication is required.' })
   async getProfile(@Req() request: AuthenticatedRequest) {
     return { user: await this.usersService.getProfile(request.user.userId) };
@@ -49,7 +50,7 @@ export class UsersController {
   @Patch('me')
   @ApiOperation({ summary: 'Update permitted fields on the authenticated profile' })
   @ApiBody({ type: UpdateProfileDto })
-  @ApiResponse({ status: 200, description: 'Profile updated successfully.' })
+  @ApiResponse({ status: 200, description: 'Profile updated successfully.', type: UserMessageView })
   @ApiResponse({ status: 400, description: 'Invalid profile input.' })
   @ApiResponse({ status: 401, description: 'Authentication is required.' })
   async updateProfile(

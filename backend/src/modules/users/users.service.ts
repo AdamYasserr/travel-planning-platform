@@ -8,6 +8,7 @@ import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 
 import { User, UserDocument } from '../../users/user.schema';
+import { toPublicUser, type PublicUser } from '../../common/users/public-user';
 import { UpdateProfileDto } from '../../users/dto/update-profile.dto';
 import { SupportedCurrenciesService } from '../reference-data/supported-currencies.service';
 import { HotelBooking, HotelBookingStatus } from '../hotel-bookings/schemas/hotel-booking.schema';
@@ -19,15 +20,7 @@ import { Itinerary } from '../itineraries/schemas/itinerary.schema';
 import { ItineraryVisibility } from '../itineraries/enums/itinerary-visibility.enum';
 import { lastDepartureFilter } from '../../common/booking/booking-groups';
 
-export interface PublicUser {
-  id: string;
-  name: string;
-  email: string;
-  role: User['role'];
-  phone?: string | null;
-  preferredCurrency: string;
-  mustChangePassword: boolean;
-}
+export type { PublicUser } from '../../common/users/public-user';
 
 @Injectable()
 export class UsersService {
@@ -47,7 +40,7 @@ export class UsersService {
 
   async getProfile(userId: string): Promise<PublicUser> {
     const user = await this.findAvailableUser(userId);
-    return this.toPublicUser(user);
+    return toPublicUser(user);
   }
 
   async updateProfile(
@@ -85,7 +78,7 @@ export class UsersService {
     }
 
     await user.save();
-    return this.toPublicUser(user);
+    return toPublicUser(user);
   }
 
   /**
@@ -132,17 +125,5 @@ export class UsersService {
     }
 
     return user;
-  }
-
-  private toPublicUser(user: UserDocument): PublicUser {
-    return {
-      id: user._id.toString(),
-      name: user.name,
-      email: user.email,
-      role: user.role,
-      phone: user.phone,
-      preferredCurrency: user.preferredCurrency,
-      mustChangePassword: user.mustChangePassword,
-    };
   }
 }

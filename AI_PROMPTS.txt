@@ -240,3 +240,11 @@ Related Requirement: ACC-01, ACC-02, ACC-04, ACC-05, ACC-06, ACC-07, ACC-08, ACC
 Prompt: Asked for the Milestone 2 frontend foundation and Person 1 features: scaffold the Next.js App Router app (TypeScript strict, Tailwind, shadcn/ui, react-hook-form, zod, TanStack Query), build the browser and server API clients with cookie auth, refresh-and-retry and field-error mapping, auth plumbing with role guards and role homes, the app shell and dashboard layouts, the shared component kit with Contour design tokens, 403/404/error pages, then register, login with lockout and suspended messages, logout and session expiry, forced and normal password change, profile with deactivation, notifications with a bell, and the home page, all verified against the real NestJS backend contract and documented in FRONTEND_CONVENTIONS.md.
 How the output was used: Reviewed the generated frontend code, ran lint, typecheck and build, tested the flows manually against the local backend, and kept it as the team's frontend foundation.
 ================================================
+================================================
+Date: 2026-11-29
+Student:
+Tool: Claude Code
+Related Requirement: ACC-13, ACC-19
+Prompt: Asked to make GET /api/auth/me tell airline and hotel moderators apart on the backend: find where toPublicUser builds the public user and where the moderator's airline or hotel link is stored, return airlineId and hotelId as plain string ids (null for users, admins and the other moderator type) consistently from me, login, register, refresh and profile update without exposing sensitive fields, document the new fields in Swagger, add unit tests for an airline moderator, a hotel moderator, a normal user and an admin, check the seeded moderators with curl, and run the backend lint, build and tests.
+How the output was used: Reviewed the shared public-user presenter and Swagger changes, confirmed with curl that each seeded role returns the right ids, ran lint, build and all unit tests, and kept the change so the frontend can route moderators to their own dashboard.
+================================================

@@ -39,6 +39,29 @@ describe('UsersService', () => {
     service = new UsersService(userModel, currencies, hotelBookings, flightBookings, posts, itineraries);
   });
 
+  describe('ACC-19 getProfile (GET /auth/me)', () => {
+    it('tells an airline moderator from a hotel moderator', async () => {
+      const airlineId = new Types.ObjectId().toString();
+      Object.assign(user, { role: 'moderator', airlineId, hotelId: null });
+      expect(await service.getProfile(id.toString())).toMatchObject({ role: 'moderator', airlineId, hotelId: null });
+
+      const hotelId = new Types.ObjectId().toString();
+      Object.assign(user, { airlineId: null, hotelId });
+      expect(await service.getProfile(id.toString())).toMatchObject({ role: 'moderator', airlineId: null, hotelId });
+    });
+
+    it('gives users and admins null for both ids and never exposes secrets', async () => {
+      for (const role of ['user', 'admin']) {
+        user.role = role;
+        const result = await service.getProfile(id.toString());
+        expect(result).toMatchObject({ role, airlineId: null, hotelId: null });
+        expect(result).not.toHaveProperty('refreshTokenHash');
+        expect(result).not.toHaveProperty('failedLoginAttempts');
+        expect(result).not.toHaveProperty('lockUntil');
+      }
+    });
+  });
+
   describe('ACC-09 updateProfile', () => {
     it('updates name, phone and a supported currency', async () => {
       const result = await service.updateProfile(id.toString(), { name: ' New Name ', phone: '+20100', preferredCurrency: 'usd' });

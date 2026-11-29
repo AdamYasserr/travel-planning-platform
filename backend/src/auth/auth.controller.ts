@@ -25,6 +25,7 @@ import { LoginDto } from './dto/login.dto';
 import { ChangePasswordDto } from './dto/change-password.dto';
 import { DeactivateAccountDto } from './dto/deactivate-account.dto';
 import { UpdateProfileDto } from '../users/dto/update-profile.dto';
+import { CurrentUserView, UserMessageView } from '../users/dto/public-user.view';
 import { Public } from '../common/decorators/public.decorator';
 import { AllowPasswordChange } from '../common/decorators/allow-password-change.decorator';
 import { ACCESS_COOKIE, REFRESH_COOKIE, clearAuthCookies, setAuthCookies } from '../common/auth/auth-cookies';
@@ -60,7 +61,7 @@ export class AuthController {
   @Post('register')
   @ApiOperation({ summary: 'Register a user account' })
   @ApiBody({ type: RegisterDto })
-  @ApiResponse({ status: 201, description: 'Account created successfully.' })
+  @ApiResponse({ status: 201, description: 'Account created successfully.', type: UserMessageView })
   @ApiResponse({ status: 409, description: 'Email is already registered.' })
   async register(@Body() registerDto: RegisterDto) {
     return this.authService.register(registerDto);
@@ -70,7 +71,7 @@ export class AuthController {
   @Post('login')
   @ApiOperation({ summary: 'Log in and set HTTP-only authentication cookies' })
   @ApiBody({ type: LoginDto })
-  @ApiResponse({ status: 201, description: 'Login successful.' })
+  @ApiResponse({ status: 201, description: 'Login successful.', type: UserMessageView })
   @ApiResponse({ status: 401, description: 'Invalid credentials.' })
   @ApiResponse({ status: 403, description: 'Account is unavailable.' })
   async login(
@@ -90,7 +91,7 @@ export class AuthController {
   @Public()
   @Post('refresh')
   @ApiOperation({ summary: 'Refresh the authenticated session cookie' })
-  @ApiResponse({ status: 201, description: 'Session refreshed successfully.' })
+  @ApiResponse({ status: 201, description: 'Session refreshed successfully.', type: UserMessageView })
   @ApiResponse({ status: 401, description: 'Refresh cookie is missing or invalid.' })
   async refresh(
     @Req() request: Request,
@@ -158,7 +159,7 @@ export class AuthController {
   @Get('me')
   @ApiCookieAuth('access_token')
   @ApiOperation({ summary: 'Get the authenticated user profile' })
-  @ApiResponse({ status: 200, description: 'Current user returned without sensitive fields.' })
+  @ApiResponse({ status: 200, description: 'Current user returned without sensitive fields. Moderators include airlineId or hotelId.', type: CurrentUserView })
   @ApiResponse({ status: 401, description: 'Authentication is required.' })
   async getMe(@Req() request: AuthenticatedRequest) {
     return {
@@ -210,7 +211,7 @@ export class AuthController {
   @ApiCookieAuth('access_token')
   @ApiOperation({ summary: 'Update the authenticated user profile' })
   @ApiBody({ type: UpdateProfileDto })
-  @ApiResponse({ status: 200, description: 'Profile updated successfully.' })
+  @ApiResponse({ status: 200, description: 'Profile updated successfully.', type: UserMessageView })
   @ApiResponse({ status: 400, description: 'Invalid profile input.' })
   @ApiResponse({ status: 401, description: 'Authentication is required.' })
   async updateProfile(
