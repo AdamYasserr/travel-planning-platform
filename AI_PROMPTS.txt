@@ -215,3 +215,28 @@ How the output was used:
 1. I ran every manual test myself against the running backend and the Stripe test mode, and reported the real responses; results were recorded as Pass / Not run (141 of 146 passed at the time of writing; 5 slow or optional tests were intentionally not run). No test was recorded as passed without a response I had pasted.
 2. The assistant's prompts for Claude Code were reviewed and edited by me before use; its explanations of API errors were used to fix request bodies, and one wrong suggestion was corrected after a test showed otherwise.
 ================================================
+================================================
+Date: 2026-11-27
+Student: Adam
+Tool: Claude Code
+Related Requirement: GEN-01-B, ACC-07, ACC-02
+Prompt summary: Add, without changing existing routes or responses, (A) e-mail delivery with nodemailer (SMTP from
+optional env variables, an Ethereal test inbox with logged preview URLs in development, nothing sent in production
+without SMTP), an e-mail copy of every stored notification and a moderator invitation without any secret, all sent
+in the background so a mail failure never fails a request; (B) forgot/reset password by e-mail (same answer for
+unknown e-mails, hashed single-use 30-minute tokens, newer request cancels older ones, sessions revoked and lockout
+cleared on reset, confirmation e-mail); (C) e-mail verification for new registrations (hashed single-use 24-hour
+tokens, resend at most once per minute, emailVerified on the profile, bookings blocked with 403 EMAIL_NOT_VERIFIED
+until verified, existing/seeded/admin-made users unaffected, EMAIL_VERIFICATION_REQUIRED flag). Add unit and e2e
+tests and run all suites.
+How the output was used: Reviewed the generated code and tests, ran the full test suites (unit 441,
+integration 32, e2e 666, all passing), tested the flows manually in Postman with the Ethereal preview links,
+then committed it myself.
+================================================
+Date: 2026-11-29
+Student:
+Tool: Claude Code
+Related Requirement: ACC-01, ACC-02, ACC-04, ACC-05, ACC-06, ACC-07, ACC-08, ACC-09, ACC-10, ACC-11, ACC-12, ACC-13, ACC-19, GEN-01, GEN-02, GEN-03, GEN-04, GEN-05, GEN-06, GEN-11, GEN-12, GEN-14, GEN-15, GEN-16, GEN-17, PAY-04, FLT-02
+Prompt: Asked for the Milestone 2 frontend foundation and Person 1 features: scaffold the Next.js App Router app (TypeScript strict, Tailwind, shadcn/ui, react-hook-form, zod, TanStack Query), build the browser and server API clients with cookie auth, refresh-and-retry and field-error mapping, auth plumbing with role guards and role homes, the app shell and dashboard layouts, the shared component kit with Contour design tokens, 403/404/error pages, then register, login with lockout and suspended messages, logout and session expiry, forced and normal password change, profile with deactivation, notifications with a bell, and the home page, all verified against the real NestJS backend contract and documented in FRONTEND_CONVENTIONS.md.
+How the output was used: Reviewed the generated frontend code, ran lint, typecheck and build, tested the flows manually against the local backend, and kept it as the team's frontend foundation.
+================================================
