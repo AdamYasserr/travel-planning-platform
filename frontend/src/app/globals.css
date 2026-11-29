@@ -1,0 +1,208 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Contour is a light theme only; dark: utilities apply only under an explicit .dark ancestor (never set). */
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Contour design tokens (GEN-17). The single source of truth for colour, type, radius, spacing and motion.
+ * Use the Tailwind utilities these generate (bg-tint-sage, rounded-card, h-touch, text-title ...).
+ * Never write a hex value, font or pixel size in a component. Mirror any change in docs/FRONTEND_CONVENTIONS.md.
+ */
+:root {
+  /* Palette */
+  --contour-page: #eef0ee;
+  --contour-surface: #ffffff;
+  --contour-ink: #1d2b2f;
+  --contour-ink-muted: #53666a;
+  --contour-action: #3f5e73;
+  --contour-action-hover: #34505f;
+  --contour-on-action: #ffffff;
+  --contour-tint-sage: #dce8e1;
+  --contour-tint-sand: #e7e0d0;
+  --contour-route-1: #4e7d72;
+  --contour-route-2: #7a5c75;
+  --contour-route-3: #a4556a;
+  --contour-warning-tint: #f1ddd9;
+  --contour-warning-ink: #7a3340;
+  /* Canvas extras (StyleGuide board) */
+  --contour-mist: #e3e8e4;
+  --contour-success-ink: #24473f;
+  --contour-focus-halo: #bfd3e0;
+
+  /* shadcn semantic variables, mapped onto the palette */
+  --background: var(--contour-page);
+  --foreground: var(--contour-ink);
+  --card: var(--contour-surface);
+  --card-foreground: var(--contour-ink);
+  --popover: var(--contour-surface);
+  --popover-foreground: var(--contour-ink);
+  --primary: var(--contour-action);
+  --primary-foreground: var(--contour-on-action);
+  --secondary: var(--contour-tint-sage);
+  --secondary-foreground: var(--contour-ink);
+  --muted: var(--contour-tint-sage);
+  --muted-foreground: var(--contour-ink-muted);
+  --accent: var(--contour-tint-sage);
+  --accent-foreground: var(--contour-ink);
+  --destructive: var(--contour-warning-ink);
+  --border: var(--contour-tint-sage);
+  --input: var(--contour-tint-sage);
+  --ring: var(--contour-action);
+  --radius: 16px;
+  --contour-ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@theme inline {
+  /* Colours: bg-page, bg-surface, text-ink, text-ink-muted, bg-action, bg-tint-sage, text-route-1 ... */
+  --color-page: var(--contour-page);
+  --color-surface: var(--contour-surface);
+  --color-ink: var(--contour-ink);
+  --color-ink-muted: var(--contour-ink-muted);
+  --color-action: var(--contour-action);
+  --color-action-hover: var(--contour-action-hover);
+  --color-on-action: var(--contour-on-action);
+  --color-tint-sage: var(--contour-tint-sage);
+  --color-tint-sand: var(--contour-tint-sand);
+  --color-route-1: var(--contour-route-1);
+  --color-route-2: var(--contour-route-2);
+  --color-route-3: var(--contour-route-3);
+  --color-warning-tint: var(--contour-warning-tint);
+  --color-warning-ink: var(--contour-warning-ink);
+  --color-mist: var(--contour-mist);
+  --color-success-ink: var(--contour-success-ink);
+  --color-focus-halo: var(--contour-focus-halo);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Type: Bricolage Grotesque 400/600/700 */
+  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.25rem;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5rem;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.75rem;
+  --text-title: 1.375rem;
+  --text-title--line-height: 1.875rem;
+  --text-headline: 1.875rem;
+  --text-headline--line-height: 2.25rem;
+  --text-display: 2.75rem;
+  --text-display--line-height: 3rem;
+
+  /* Radius: 16 fields, 18 buttons, 28 cards, 44 hero panels, 999 pills */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 18px;
+  --radius-field: 16px;
+  --radius-control: 18px;
+  --radius-card: 28px;
+  --radius-panel: 44px;
+  --radius-pill: 999px;
+
+  /* Spacing: 4 px grid from Tailwind, plus the 44 px minimum touch target (h-touch, min-h-touch, size-touch) */
+  --spacing-touch: 44px;
+  --container-content: 72rem;
+  --container-prose: 40rem;
+
+  /* Motion: only in response to a user action */
+  --ease-calm: var(--contour-ease);
+  --default-transition-duration: 160ms;
+  --default-transition-timing-function: var(--contour-ease);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-page text-ink text-body;
+    font-feature-settings: "ss01";
+  }
+  :focus-visible {
+    outline: 3px solid var(--contour-ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px var(--contour-focus-halo);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Focus indicator from the canvas: 3 px ink outline plus a 6 px pale-blue halo. */
+@utility focus-ring {
+  outline: 3px solid var(--contour-ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--contour-focus-halo);
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reduced motion: animation and transitions off entirely (as on the canvas). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Home map: the route draws itself once, right after the user taps a pin. */
+@keyframes route-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@utility route-draw {
+  stroke-dasharray: 1;
+  animation: route-draw 700ms var(--contour-ease) both;
+}
+
+/* Home map: the picked pin pops once after the tap. */
+@keyframes pin-pop {
+  0% {
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@utility pin-pop {
+  animation: pin-pop 400ms var(--contour-ease) both;
+}
