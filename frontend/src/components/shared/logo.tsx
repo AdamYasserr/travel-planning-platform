@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-/** Contour logo mark: a circle with a small arc and a dot. Decorative unless `title` is given. */
+/** Wayfare logo mark (drawn with the Contour design tokens): a circle with a small arc and a dot. Decorative unless `title` is given. */
 export function LogoMark({ className, title }: { className?: string; title?: string }) {
   return (
     <svg
@@ -26,7 +26,7 @@ export function Logo({ href = "/", className }: { href?: string; className?: str
       className={cn("inline-flex min-h-touch items-center gap-2 rounded-field font-bold text-lead text-ink", className)}
     >
       <LogoMark />
-      <span>Contour</span>
+      <span>Wayfare</span>
     </Link>
   );
 }

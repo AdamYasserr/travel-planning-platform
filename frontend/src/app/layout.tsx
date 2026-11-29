@@ -15,7 +15,7 @@ const bricolage = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Contour · Travel planning and booking", template: "%s · Contour" },
+  title: { default: "Wayfare · Travel planning and booking", template: "%s · Wayfare" },
   description: "Search flights and hotels, plan day-by-day trips with a budget, and share stories from the road.",
 };
 

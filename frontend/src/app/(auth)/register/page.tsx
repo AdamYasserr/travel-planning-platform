@@ -6,7 +6,7 @@ import { safeNext } from "@/features/auth/roles";
 
 export const metadata: Metadata = {
   title: "Create account",
-  description: "Create a free Contour account to book trips, plan itineraries and share stories.",
+  description: "Create a free Wayfare account to book trips, plan itineraries and share stories.",
 };
 
 /** ACC-01 */

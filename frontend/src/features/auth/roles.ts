@@ -1,9 +1,9 @@
 import type { AppRole, CurrentUser } from "./types";
 
 /**
- * Maps the backend user to a UI role. The backend has one "moderator" role; the airline/hotel split comes
- * from airlineId / hotelId. Until /auth/me returns those, a moderator resolves to "moderator_unlinked"
- * and is sent to /moderator to pick a dashboard (the backend still enforces which one they may use).
+ * Maps the backend user to a UI role (ACC-13, ACC-19). The backend has one "moderator" role; GET /api/auth/me
+ * says which provider they manage: airlineId -> airline moderator, hotelId -> hotel moderator.
+ * A moderator with neither id is "moderator_unlinked": they may not use any dashboard and get the 403 page.
  */
 export type ResolvedRole = AppRole | "moderator_unlinked";
 
@@ -25,7 +25,7 @@ export const ROLE_HOME: Record<ResolvedRole, string> = {
   admin: "/admin",
   airline_moderator: "/moderator/airline",
   hotel_moderator: "/moderator/hotel",
-  moderator_unlinked: "/moderator",
+  moderator_unlinked: "/403",
 };
 
 export function homeFor(user: CurrentUser | null | undefined): string {
@@ -46,11 +46,4 @@ export function safeNext(next: string | null | undefined): string | null {
 export function afterLoginPath(user: CurrentUser, next: string | null | undefined): string {
   if (user.mustChangePassword) return "/change-password?forced=1";
   return safeNext(next) ?? homeFor(user);
-}
-
-/** Moderator dashboards accept the linked moderator, and any moderator while the link is unknown. */
-export function canUseModeratorArea(user: CurrentUser, area: "airline" | "hotel"): boolean {
-  const role = roleOf(user);
-  if (role === "moderator_unlinked") return true;
-  return area === "airline" ? role === "airline_moderator" : role === "hotel_moderator";
 }

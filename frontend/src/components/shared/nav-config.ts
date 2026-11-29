@@ -29,10 +29,7 @@ export const MAIN_NAV: Record<ResolvedRole, NavItem[]> = {
   ],
   airline_moderator: [{ label: "Airline dashboard", href: "/moderator/airline" }],
   hotel_moderator: [{ label: "Hotel dashboard", href: "/moderator/hotel" }],
-  moderator_unlinked: [
-    { label: "Airline dashboard", href: "/moderator/airline" },
-    { label: "Hotel dashboard", href: "/moderator/hotel" },
-  ],
+  moderator_unlinked: [],
 };
 
 /** Account menu (signed-in users). */

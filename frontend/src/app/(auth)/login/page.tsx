@@ -15,7 +15,7 @@ const first = (value: string | string[] | undefined) => (Array.isArray(value) ? 
 export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const params = await searchParams;
   return (
-    <AuthCard title="Welcome back" description="Log in to your Contour account.">
+    <AuthCard title="Welcome back" description="Log in to your Wayfare account.">
       <LoginForm next={safeNext(first(params.next))} reason={first(params.reason)} />
     </AuthCard>
   );

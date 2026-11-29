@@ -19,7 +19,7 @@ export function SiteFooter() {
         <div className="flex max-w-xs flex-col gap-2">
           <span className="flex items-center gap-2 text-lead font-bold">
             <LogoMark />
-            Contour
+            Wayfare
           </span>
           <p className="text-caption text-ink-muted">Plan, book and share trips in one calm place.</p>
         </div>

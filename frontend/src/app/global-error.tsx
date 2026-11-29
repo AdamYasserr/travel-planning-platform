@@ -7,7 +7,7 @@ export default function GlobalError({ retry }: { error: Error & { digest?: strin
   return (
     <html lang="en">
       <body className="flex min-h-screen items-center justify-center bg-page px-4 font-sans text-ink">
-        <title>Something went wrong · Contour</title>
+        <title>Something went wrong · Wayfare</title>
         <div className="flex max-w-prose flex-col gap-4">
           <h1 className="text-headline font-bold">Something went wrong</h1>
           <p className="text-lead text-ink-muted">The app could not load. Try again in a moment.</p>

@@ -5,7 +5,7 @@ import { RecentStories } from "@/features/home/components/recent-stories";
 import { TripStops } from "@/features/home/components/trip-stops";
 
 export const metadata: Metadata = {
-  title: { absolute: "Contour · Plan, book and share trips" },
+  title: { absolute: "Wayfare · Plan, book and share trips" },
   description:
     "Pick a destination on the map, compare flights and hotels, plan your trip day by day with a budget, and read stories from other travellers.",
 };

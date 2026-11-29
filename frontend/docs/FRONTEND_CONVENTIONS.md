@@ -1,5 +1,7 @@
 # Frontend conventions
 
+The product is called **Wayfare** (use that name in any text users see). **Contour** is only the name of the design tokens.
+
 How we build the frontend. Every teammate reads this before writing code. If something here is wrong, tell Person 1.
 
 **Visual reference (design canvas):** https://claude.ai/artifact/KdKT24YMgAJ4AF2aJYc3Si — boards `StyleGuide`, `Main`, `Mobile`, `Flights`, `HotelRooms`, `SeatSelect`, `Checkout`, `Itinerary`, `Dashboard`. Copy the look and behaviour, not the code.
@@ -150,7 +152,21 @@ const { status } = useAuth();
 if (status === "guest") router.push(`/login?next=${encodeURIComponent(pathname)}`);
 ```
 
-Role homes: user `/`, admin `/admin`, airline moderator `/moderator/airline`, hotel moderator `/moderator/hotel`.
+Roles come from `GET /api/auth/me`: `role` plus `airlineId` / `hotelId` (null when not applicable). A moderator with `airlineId` is an airline moderator, with `hotelId` a hotel moderator; a moderator with neither is `moderator_unlinked` and gets the 403 page.
+
+| Role | Lands on after login (no `?next=`) | May open |
+| --- | --- | --- |
+| user | `/` | public and user pages |
+| admin | `/admin` | `/admin/*` only (not the moderator dashboards) |
+| airline moderator | `/moderator/airline` | `/moderator/airline/*` only |
+| hotel moderator | `/moderator/hotel` | `/moderator/hotel/*` only |
+| unlinked moderator | `/403` | nothing private |
+
+`/moderator` redirects to the right dashboard. Opening the other dashboard (or `/admin`) shows the shared 403 page. `?next=` still wins after login when it is a safe same-site path.
+
+```ts
+await requireRole("/moderator/hotel", ["hotel_moderator"]);   // what the hotel layout does
+```
 
 Session: 30 minutes without user input (pointer, key, touch, scroll, in any open tab) signs the user out; a dialog warns one minute before with "Stay signed in". Background polling never counts as activity. After logging in again the user returns to the page they were on (`?next=`). Keep long forms short or split them so little is lost.
 
@@ -341,7 +357,7 @@ export default function AccountsPage() { return <AccountsTable />; }
 `import { Logo, LogoMark } from "@/components/shared/logo"` — `Logo`: `href?`, `className?`; `LogoMark`: `className?`, `title?`.
 
 ```tsx
-<LogoMark className="size-6" title="Contour" />
+<LogoMark className="size-6" title="Wayfare" />
 ```
 
 ### Money
@@ -431,7 +447,6 @@ Rules: sentence case; verb-first buttons ("Search flights", "Pay EGP 24,150"); s
 
 ## 10. Known backend gaps (foundation)
 
-- `GET /api/auth/me` does not return `airlineId` / `hotelId`: every moderator lands on `/moderator` and picks a dashboard (the backend still enforces ownership).
 - No endpoint exposes the platform currency: mirrored in `NEXT_PUBLIC_PLATFORM_CURRENCY`.
 - Home map pins and from-prices are sample data: `src/features/home/sample-data.ts`.
 - Home search forms are stand-ins: replace them in `src/features/home/search-forms.ts` (one line each).

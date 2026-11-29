@@ -4,7 +4,7 @@ export type BackendRole = "user" | "admin" | "moderator";
 /** Roles the UI works with. A backend "moderator" becomes airline_moderator or hotel_moderator. */
 export type AppRole = "guest" | "user" | "admin" | "airline_moderator" | "hotel_moderator";
 
-/** GET /api/auth/me -> { user }. airlineId / hotelId are not returned yet (backend gap, see conventions doc). */
+/** GET /api/auth/me -> { user }. airlineId / hotelId: the provider a moderator manages, null for everyone else. */
 export interface CurrentUser {
   id: string;
   name: string;
@@ -14,8 +14,8 @@ export interface CurrentUser {
   preferredCurrency: string;
   mustChangePassword: boolean;
   emailVerified?: boolean;
-  airlineId?: string | null;
-  hotelId?: string | null;
+  airlineId: string | null;
+  hotelId: string | null;
 }
 
 export interface MeResponse {

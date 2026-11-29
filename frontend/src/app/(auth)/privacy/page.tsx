@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { PageHeader } from "@/components/shared/page-header";
 
-export const metadata: Metadata = { title: "Privacy", description: "How Contour handles your account data." };
+export const metadata: Metadata = { title: "Privacy", description: "How Wayfare handles your account data." };
 
 /** Static page linked from registration (ACC-01 consent). */
 export default function PrivacyPage() {

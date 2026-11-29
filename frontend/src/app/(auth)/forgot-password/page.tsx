@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { AuthCard } from "@/features/auth/components/auth-card";
 import { ForgotPasswordForm } from "@/features/auth/components/password-reset-forms";
 
-export const metadata: Metadata = { title: "Reset password", description: "Get a link to reset your Contour password." };
+export const metadata: Metadata = { title: "Reset password", description: "Get a link to reset your Wayfare password." };
 
 /** ACC-07 */
 export default function ForgotPasswordPage() {

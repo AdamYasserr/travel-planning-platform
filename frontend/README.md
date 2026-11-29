@@ -1,6 +1,6 @@
 # Frontend (Next.js)
 
-The Contour web app for the Travel Planning and Booking Platform.
+The Wayfare web app for the Travel Planning and Booking Platform.
 
 ## Run it
 
