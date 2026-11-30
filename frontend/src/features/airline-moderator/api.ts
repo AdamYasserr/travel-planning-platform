@@ -2,7 +2,7 @@ import { PAGE_SIZE } from "@/components/shared/pagination";
 import { api } from "@/lib/api/client";
 import type { Page } from "@/lib/api/shared";
 
-import type { Flight } from "./types";
+import type { CreateFlightInput, Flight, FlightWithLocalTimes } from "./types";
 
 // TODO(backend gap): there is no endpoint that lists an airline's own flights.
 // Proposed contract: GET /flights?airlineId=<id>&status=&page=&limit=  ->  Page<Flight>.
@@ -43,4 +43,9 @@ export async function listAirlineFlights(page: number): Promise<Page<Flight>> {
     total: FIXTURE.length,
     pages: Math.ceil(FIXTURE.length / PAGE_SIZE),
   };
+}
+
+/** FLT-03. POST /flights. Times are UTC ISO strings; the backend also returns them as local times. */
+export function createFlight(input: CreateFlightInput) {
+  return api.post<FlightWithLocalTimes>("/flights", input);
 }
