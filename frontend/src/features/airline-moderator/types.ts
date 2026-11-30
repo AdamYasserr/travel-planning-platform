@@ -74,3 +74,20 @@ export interface CancelFlightResult {
   expiredHolds: number;
   refunds: number;
 }
+export interface CancellationTier {
+  daysBeforeDeparture: number;
+  refundPercentage: number;
+}
+
+export interface CancellationPolicy {
+  tiers: CancellationTier[];
+  description?: string | null;
+}
+
+export interface BaggagePolicy {
+  carryOnAllowanceKg: number;
+  checkedBaggageAllowanceKg: number;
+  pricePerExtraBag: number;
+  maxExtraBagsPerPassenger: number;
+  currency?: string;
+}

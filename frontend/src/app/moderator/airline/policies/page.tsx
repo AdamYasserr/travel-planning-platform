@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 
-import { ComingSoon } from "@/components/shared/dashboard-shell";
+import { PageHeader } from "@/components/shared/page-header";
+import { PoliciesView } from "@/features/airline-moderator/components/policies-view";
 
-export const metadata: Metadata = { title: "Airline policies" };
+export const metadata: Metadata = { title: "Policies" };
 
-/** Placeholder: replace with the real page (keeps the sidebar link from 404ing). */
 export default function ModeratorAirlinePoliciesPage() {
-  return <ComingSoon title="Airline policies" />;
+  return (
+    <>
+      <PageHeader title="Policies" description="Baggage and cancellation rules for every flight of your airline." />
+      <PoliciesView />
+    </>
+  );
 }

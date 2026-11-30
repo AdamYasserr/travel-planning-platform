@@ -1,6 +1,7 @@
 import { PAGE_SIZE } from "@/components/shared/pagination";
 import { api } from "@/lib/api/client";
 import type { Page } from "@/lib/api/shared";
+import { isApiError } from "@/lib/api/errors";
 
 import type {
   CancelFlightResult,
@@ -9,6 +10,9 @@ import type {
   FlightDetails,
   FlightWithLocalTimes,
   UpdateFlightInput,
+  BaggagePolicy,
+  CancellationPolicy,
+  CancellationTier,
 } from "./types";
 
 // TODO(backend gap): there is no endpoint that lists an airline's own flights.
@@ -76,3 +80,26 @@ export async function getFlightBookingCount(id: string): Promise<number> {
   const page = await api.get<{ total: number }>(`/flights/${id}/bookings`, { query: { limit: 1 } });
   return page.total;
 }
+/** A missing policy is a 404 or an empty answer: treat both as "not set yet". */
+async function orNull<T>(request: Promise<T | undefined>): Promise<T | null> {
+  try {
+    return (await request) ?? null;
+  } catch (error) {
+    if (isApiError(error) && error.status === 404) return null;
+    throw error;
+  }
+}
+
+export const getBaggagePolicy = (airlineId: string) =>
+  orNull(api.get<BaggagePolicy>(`/airlines/${airlineId}/baggage-policy`));
+
+/** FLT-08. Omit currency: the backend uses the platform currency. */
+export const saveBaggagePolicy = (airlineId: string, input: Omit<BaggagePolicy, "currency">) =>
+  api.put<BaggagePolicy>(`/airlines/${airlineId}/baggage-policy`, input);
+
+export const getCancellationPolicy = (airlineId: string) =>
+  orNull(api.get<CancellationPolicy>(`/airlines/${airlineId}/cancellation-policy`));
+
+/** FLT-09. Thresholds must be unique (the backend rejects duplicates too). */
+export const saveCancellationPolicy = (airlineId: string, input: { tiers: CancellationTier[]; description?: string }) =>
+  api.put<CancellationPolicy>(`/airlines/${airlineId}/cancellation-policy`, input);
