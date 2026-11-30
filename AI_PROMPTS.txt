@@ -248,3 +248,14 @@ Related Requirement: ACC-13, ACC-19
 Prompt: Asked to make GET /api/auth/me tell airline and hotel moderators apart on the backend: find where toPublicUser builds the public user and where the moderator's airline or hotel link is stored, return airlineId and hotelId as plain string ids (null for users, admins and the other moderator type) consistently from me, login, register, refresh and profile update without exposing sensitive fields, document the new fields in Swagger, add unit tests for an airline moderator, a hotel moderator, a normal user and an admin, check the seeded moderators with curl, and run the backend lint, build and tests.
 How the output was used: Reviewed the shared public-user presenter and Swagger changes, confirmed with curl that each seeded role returns the right ids, ran lint, build and all unit tests, and kept the change so the frontend can route moderators to their own dashboard.
 ================================================
+================================================
+Date: 2026-11-30
+Student: Hania Baher
+Tool: ChatGPT (implementation and debugging); GitHub Copilot (attempted, no usable output)
+Related Requirement: HTL-02, HTL-11, HTL-12, HTL-15, HTL-16, HTL-18, HTL-20, HTL-21, HTL-23, HTL-24, ITN-25
+
+Prompt: Implement Person 3's traveler-side hotel frontend for Milestone 2 of the Travel Planning and Booking Platform according to the Frontend_Distribution_Milestone2.md instructions. Inspect the existing NestJS controllers, DTOs and Next.js frontend conventions. Follow the Contour design system and reuse existing shared components. Implement hotel search, filtering, sorting, hotel details, available room selection, multi-room booking, guest assignment, checkout integration, reservation management, cancellation, refund display, review management and itinerary-based hotel search. Restrict changes to the assigned frontend folders and preserve existing backend functionality. Provide implementation files in separate phases and resolve TypeScript, ESLint and production build errors. Do not modify environment files or execute Git commit and push commands.
+
+How the output was used: The generated implementation was added to the assigned frontend folders in six phases, reviewed and verified locally using TypeScript, ESLint and production build checks. Live backend integration testing was deferred to the team leader because the local MongoDB connection was not configured.
+
+================================================
