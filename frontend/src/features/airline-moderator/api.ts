@@ -1,7 +1,7 @@
 import { PAGE_SIZE } from "@/components/shared/pagination";
 import { api } from "@/lib/api/client";
-import type { Page } from "@/lib/api/shared";
-import { isApiError } from "@/lib/api/errors";
+import { apiPath, readBody, type Page } from "@/lib/api/shared";
+import { ApiError, isApiError } from "@/lib/api/errors";
 
 import type {
   CancelFlightResult,
@@ -13,6 +13,7 @@ import type {
   BaggagePolicy,
   CancellationPolicy,
   CancellationTier,
+  FlightBookingsPage,
 } from "./types";
 
 // TODO(backend gap): there is no endpoint that lists an airline's own flights.
@@ -103,3 +104,23 @@ export const getCancellationPolicy = (airlineId: string) =>
 /** FLT-09. Thresholds must be unique (the backend rejects duplicates too). */
 export const saveCancellationPolicy = (airlineId: string, input: { tiers: CancellationTier[]; description?: string }) =>
   api.put<CancellationPolicy>(`/airlines/${airlineId}/cancellation-policy`, input);
+/** FLT-29. One row per booking, newest first, 10 per page, optional status filter. */
+export function getFlightBookings(id: string, page: number, status?: string) {
+  return api.get<FlightBookingsPage>(`/flights/${id}/bookings`, { query: { page, status } });
+}
+
+/** FLT-29. Saves the passenger CSV (Confirmed and Completed bookings). Throws ApiError, e.g. 403 for another airline. */
+export async function downloadPassengerCsv(id: string): Promise<void> {
+  const response = await fetch(apiPath(`/flights/${id}/passengers/export`), { credentials: "include", cache: "no-store" });
+  if (!response.ok) throw new ApiError(response.status, await readBody(response));
+  const blob = await response.blob();
+  const match = /filename="([^"]+)"/.exec(response.headers.get("Content-Disposition") ?? "");
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = match?.[1] ?? `passengers-${id}.csv`;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}

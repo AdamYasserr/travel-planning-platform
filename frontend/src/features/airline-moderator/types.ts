@@ -91,3 +91,40 @@ export interface BaggagePolicy {
   maxExtraBagsPerPassenger: number;
   currency?: string;
 }
+export interface BookingPassengerDetail {
+  fullName: string;
+  type: "adult" | "child" | "infant";
+  passportOrId: string | null;
+  nationality: string | null;
+  extraBags: number;
+}
+
+export interface FlightBookingRow {
+  bookingId: string;
+  reference: string | null;
+  status: string;
+  tripType: string;
+  direction: "outbound" | "return";
+  cabinClass: string;
+  passengers: string[];
+  passengerDetails: BookingPassengerDetail[];
+  passengerCounts: { adults: number; children: number; infants: number };
+  bookedAt: string;
+}
+
+export interface CabinSeats {
+  cabinClass: string;
+  totalSeats: number;
+  availableSeats: number;
+}
+
+/** GET /flights/:id/bookings */
+export interface FlightBookingsPage {
+  flight: { id: string; flightNumber: string; status: FlightStatus; departureTime: string; arrivalTime: string };
+  cabins: CabinSeats[];
+  items: FlightBookingRow[];
+  page: number;
+  limit: number;
+  total: number;
+  pages: number;
+}
