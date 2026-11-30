@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 
-import { ComingSoon } from "@/components/shared/dashboard-shell";
+import { PageHeader } from "@/components/shared/page-header";
+import { AirlineProfileView } from "@/features/airline-moderator/components/airline-profile-view";
 
 export const metadata: Metadata = { title: "Airline profile" };
 
-/** Placeholder: replace with the real page (keeps the sidebar link from 404ing). */
 export default function ModeratorAirlineProfilePage() {
-  return <ComingSoon title="Airline profile" />;
+  return (
+    <>
+      <PageHeader title="Airline profile" description="How your airline appears to passengers." />
+      <AirlineProfileView />
+    </>
+  );
 }

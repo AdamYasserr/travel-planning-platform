@@ -128,3 +128,10 @@ export interface FlightBookingsPage {
   total: number;
   pages: number;
 }
+export interface Airline {
+  _id: string;
+  name: string;
+  code: string;
+  isActive: boolean;
+  logo: string | null;
+}

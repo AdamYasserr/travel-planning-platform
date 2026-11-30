@@ -14,6 +14,7 @@ import type {
   CancellationPolicy,
   CancellationTier,
   FlightBookingsPage,
+  Airline,
 } from "./types";
 
 // TODO(backend gap): there is no endpoint that lists an airline's own flights.
@@ -124,3 +125,12 @@ export async function downloadPassengerCsv(id: string): Promise<void> {
   link.remove();
   URL.revokeObjectURL(url);
 }
+/** FLT-01. GET /airlines/:id (public). */
+export const getAirline = (id: string) => api.get<Airline>(`/airlines/${id}`);
+
+/** FLT-01. PATCH /airlines/:id. A moderator can only change their own airline. */
+export const updateAirline = (id: string, input: { name?: string; code?: string }) =>
+  api.patch<Airline>(`/airlines/${id}`, input);
+
+/** FLT-01. POST /airlines. Administrators only. */
+export const createAirline = (input: { name: string; code: string }) => api.post<Airline>("/airlines", input);
