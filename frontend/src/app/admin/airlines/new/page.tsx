@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 
-import { ComingSoon } from "@/components/shared/dashboard-shell";
+import { PageHeader } from "@/components/shared/page-header";
+import { CreateAirlineForm } from "@/features/airline-moderator/components/create-airline-form";
 
 export const metadata: Metadata = { title: "New airline" };
 
-/** Placeholder: replace with the real page (keeps the sidebar link from 404ing). */
-export default function AdminAirlinesNewPage() {
-  return <ComingSoon title="New airline" />;
+export default function NewAirlinePage() {
+  return (
+    <>
+      <PageHeader title="New airline" description="Create an airline, then link a moderator to it from Accounts." />
+      <CreateAirlineForm />
+    </>
+  );
 }
