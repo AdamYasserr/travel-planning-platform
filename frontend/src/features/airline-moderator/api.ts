@@ -20,7 +20,7 @@ import type {
 // TODO(backend gap): there is no endpoint that lists an airline's own flights.
 // Proposed contract: GET /flights?airlineId=<id>&status=&page=&limit=  ->  Page<Flight>.
 // Set this to true once it exists (and pass airlineId from useAuth()); until then the list shows a fixture.
-const FLIGHT_LIST_ENDPOINT_EXISTS = false;
+export const FLIGHT_LIST_ENDPOINT_EXISTS = false;
 
 const ROUTES = [
   ["CAI", "DXB"],
