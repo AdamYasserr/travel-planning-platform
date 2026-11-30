@@ -28,3 +28,49 @@ export interface CreateFlightInput {
   departureTime: string;
   arrivalTime: string;
 }
+export interface LocalInstant {
+  local: string; // "2026-12-08T14:05:00" wall-clock at the airport
+  utcOffset: string;
+  timeZone: string;
+  utc: string;
+}
+
+export interface AirportInfo {
+  iata_code: string;
+  name: string;
+  city: string;
+  city_id: string;
+  time_zone: string;
+}
+
+export interface FlightCabin {
+  id: string;
+  cabinClass: string;
+  price: number;
+  currency: string;
+  totalSeats: number;
+  seatsRemaining: number;
+  baggage: { freeBags: number; maxWeightPerBagKg: number };
+}
+
+/** GET /flights/:id */
+export interface FlightDetails {
+  id: string;
+  flightNumber: string;
+  status: FlightStatus;
+  airline: { id: string; name: string; code: string; logo: string | null } | null;
+  departure: LocalInstant & { airport: AirportInfo };
+  arrival: LocalInstant & { airport: AirportInfo };
+  durationMinutes: number;
+  bookable: boolean;
+  cabins: FlightCabin[];
+}
+
+export type UpdateFlightInput = Partial<Omit<CreateFlightInput, "airlineId">>;
+
+export interface CancelFlightResult {
+  flight: FlightWithLocalTimes;
+  cancelledBookings: number;
+  expiredHolds: number;
+  refunds: number;
+}

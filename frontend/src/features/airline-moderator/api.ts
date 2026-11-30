@@ -2,7 +2,14 @@ import { PAGE_SIZE } from "@/components/shared/pagination";
 import { api } from "@/lib/api/client";
 import type { Page } from "@/lib/api/shared";
 
-import type { CreateFlightInput, Flight, FlightWithLocalTimes } from "./types";
+import type {
+  CancelFlightResult,
+  CreateFlightInput,
+  Flight,
+  FlightDetails,
+  FlightWithLocalTimes,
+  UpdateFlightInput,
+} from "./types";
 
 // TODO(backend gap): there is no endpoint that lists an airline's own flights.
 // Proposed contract: GET /flights?airlineId=<id>&status=&page=&limit=  ->  Page<Flight>.
@@ -48,4 +55,24 @@ export async function listAirlineFlights(page: number): Promise<Page<Flight>> {
 /** FLT-03. POST /flights. Times are UTC ISO strings; the backend also returns them as local times. */
 export function createFlight(input: CreateFlightInput) {
   return api.post<FlightWithLocalTimes>("/flights", input);
+}
+/** FLT-17 details (public): local and UTC times, status, cabins. */
+export function getFlight(id: string) {
+  return api.get<FlightDetails>(`/flights/${id}`);
+}
+
+/** FLT-05. PATCH /flights/:id (only Scheduled flights that have not departed). */
+export function updateFlight(id: string, input: UpdateFlightInput) {
+  return api.patch<FlightWithLocalTimes>(`/flights/${id}`, input);
+}
+
+/** FLT-06. POST /flights/:id/cancel. Cancels confirmed bookings with a 100% refund. */
+export function cancelFlight(id: string) {
+  return api.post<CancelFlightResult>(`/flights/${id}/cancel`);
+}
+
+/** Number of bookings on a flight (FLT-29 endpoint, moderator only). Used to lock the airports. */
+export async function getFlightBookingCount(id: string): Promise<number> {
+  const page = await api.get<{ total: number }>(`/flights/${id}/bookings`, { query: { limit: 1 } });
+  return page.total;
 }
