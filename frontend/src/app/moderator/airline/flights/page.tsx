@@ -1,10 +1,25 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
-import { ComingSoon } from "@/components/shared/dashboard-shell";
+import { PageHeader } from "@/components/shared/page-header";
+import { Button } from "@/components/ui/button";
+import { FlightsTable } from "@/features/airline-moderator/components/flights-table";
 
 export const metadata: Metadata = { title: "Flights" };
 
-/** Placeholder: replace with the real page (keeps the sidebar link from 404ing). */
 export default function ModeratorAirlineFlightsPage() {
-  return <ComingSoon title="Flights" />;
+  return (
+    <>
+      <PageHeader
+        title="Flights"
+        description="Every flight your airline operates."
+        actions={
+          <Button asChild>
+            <Link href="/moderator/airline/flights/new">New flight</Link>
+          </Button>
+        }
+      />
+      <FlightsTable />
+    </>
+  );
 }
