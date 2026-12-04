@@ -19,5 +19,5 @@ export interface HotelSearchFormProps {
   defaultCityLabel?: string | null;
 }
 
-export { FlightQuickSearch as FlightSearchForm } from "./components/flight-quick-search";
+export { FlightSearchForm } from "@/features/flights/components/flight-search-form";
 export { HotelQuickSearch as HotelSearchForm } from "./components/hotel-quick-search";

@@ -16,6 +16,34 @@ Prompts used:
 How the output was used:
 1.Used the explanations and code suggestions to create the Hotel and Room schemas, hotel and room DTOs, and register the schemas in HotelsModule. Reviewed the changes and confirmed that the backend build succeeds.
 2.Used the guidance and code examples to implement hotel and room management routes, validation, pagination, availability and blocking rules, room status, and hotel details. Added a reusable flight-time formatter using airport time zones. Reviewed the changes and confirmed that `npm run build` succeeds.
+
+
+Date: 2026-12-04
+Student: Masa
+Tool: ChatGPT (Codex)
+Related Requirements: FLT-11, FLT-12, FLT-15, FLT-17, FLT-19, FLT-21, FLT-23, FLT-25, FLT-26, GEN-06, ITN-26
+
+Prompts used:
+1. "Guide me step by step through my assigned Frontend Milestone 2 requirements. Read the reviewed requirements carefully, explain what each requirement means for my role, and give me copy-paste code one step at a time."
+
+2. "Help me implement flight search and results for FLT-11, FLT-12, and FLT-15. Use the existing project structure and backend API contracts. Include airport selection, round-trip search, passenger counts, filters, sorting, and validation. Explain what each step covers."
+
+3. "Help me implement FLT-17 and GEN-06. Show flight details and format departure and arrival times using each airport's local time and time zone."
+
+4. "Guide me through FLT-19 and FLT-21. Build the passenger and extra-baggage form, show baggage fees and weight limits, and display a booking summary after the seat hold. Check what the backend accepts before suggesting payload fields."
+
+5. "Help me implement FLT-23, FLT-25, and FLT-26 using the existing payment and booking endpoints. Add the payment flow, show payment status before displaying confirmation, provide the e-ticket PDF link, list bookings by status, and require cancellation confirmation with a refund estimate."
+
+6. "Help me implement ITN-26 using the itinerary's first-day city and trip dates. Reuse the flight search form, restrict destination airports to that city, and prefill the outbound and return dates."
+
+7. "When I share a TypeScript error or screenshot, explain the specific cause and give me the exact code change to make. Do not modify the project files for me; wait for me to paste the code and report the result."
+
+How the output was used:
+1. Used the explanations and code suggestions to build flight search, result filters and details, booking selection, passenger and baggage entry, and the booking review after a seat hold.
+2. Used the guidance to add booking history and details pages, cancellation confirmation, Stripe payment initialization and form, payment status handling, and an e-ticket download link.
+3. Used the local-time guidance for flight displays and created an itinerary details route with a reusable flight search section that uses the itinerary's first-day city and trip dates.
+4. Reviewed the suggested code and resolved TypeScript issues. Confirmed that `npm run typecheck` succeeds.
+5. Identified backend contract gaps around entering a custom weight per extra bag and obtaining an exact refund quote before cancellation; these require follow-up with the backend owner.
 ================================================
 
 # AI Assistance Log — Flight Management
