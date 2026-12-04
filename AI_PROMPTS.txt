@@ -61,6 +61,15 @@ Database integration, API behavior, authorization, and booking-related workflows
 Flight cancellation remains dependent on the flight-booking, payment/refund, and notification components being implemented and integrated.
 
 ================================================
+
+
+Date: 2026-12-05
+Student: Gisele Mohamed
+Tool: ChatGPT
+Related Requirement: Itinerary frontend milestone
+Prompt: Asked ChatGPT to guide me step by step through implementing and checking my itinerary frontend work.
+How the output was used: Used ChatGPT’s guidance to implement the itinerary frontend and review the app in the browser.
+==================================================
 Date: 2026-11-17
 Student: Youssef Abdelatif (PAY-03), Hania (FLT-06), Youssef Hisham (GEN-01), Ahmed (FLT-23)
 Tool: Claude Code (Claude Opus 5.5)
